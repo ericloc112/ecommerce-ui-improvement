@@ -1,0 +1,21 @@
+body {
+  font-weight: bold;
+  color: rgb(76, 0, 255);
+}
+div {
+  font-weight: normal;
+  color: rgb(255, 0, 13);
+}
+
+p {
+  color: green;
+}
+
+.last {
+  color: blue;
+}
+
+#verylast {
+  color: rgb(38, 117, 71);
+  font-size: 16pt;
+}

@@ -1,0 +1,78 @@
+/* Khung header và footer đồng bộ màu xanh đậm */
+header,
+footer {
+  color: #ffffff;
+  background-color: #213643;
+}
+
+/* Thanh điều hướng nằm dưới header */
+nav {
+  background-color: #728B96;
+  padding: 8px 12px; /* gộp padding vào đây và tăng nhẹ để menu thoáng hơn */
+}
+
+/* Bỏ dấu chấm đầu dòng của danh sách menu */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Xếp các mục menu nằm ngang và cách đều nhau */
+nav ul li {
+  display: inline;
+  margin-right: 16px; /* dùng margin-right thay vì margin 4 phía để đỡ lệch lề đầu/cuối */
+}
+
+/* Chữ trắng trên nền xanh xám của nav để dễ đọc hơn */
+nav a:link,
+nav a:visited {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 4px 6px;
+}
+
+/* Font chữ cho các tiêu đề */
+h1,
+h2,
+h3 {
+  font-family: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
+}
+
+/* Font chữ chính của trang */
+body {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* Đường kẻ ngăn dưới khu vực Reviews (chỉ kẻ viền, không ép chữ toàn khối sang màu cam) */
+#reviews {
+  border-bottom: 3px solid #213643;
+}
+
+/* Làm nổi bật tiêu đề Reviews */
+#reviews h3 {
+  color: #ed8030;
+}
+
+/* Dòng đầu của mỗi review in nghiêng và đổi màu xám xanh */
+.first {
+  color: #728B96;
+  font-style: italic;
+}
+
+/* Trạng thái liên kết mặc định */
+a:link {
+  font-weight: bold;
+  color: #1e5b94; /* đậm hơn #47B3D7 để dễ đọc trên nền trắng */
+}
+
+/* Trạng thái liên kết đã truy cập */
+a:visited {
+  color: #7c3aed;
+}
+
+/* Hiệu ứng khi rê chuột qua liên kết: nền vàng nhạt + chữ tối dễ đọc */
+a:hover {
+  background-color: #FFFF99;
+  color: #000000;
+}

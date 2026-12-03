@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài Tập CSS Cơ Bản - Lab 04</title>
+  <!-- Nối tới file CSS của trang chủ -->
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Phần đầu trang -->
+    <header class="top-header">
+      <h1>Bài Tập CSS Cơ Bản</h1>
+      <p>Chọn nhóm hoặc từng Exercise bên dưới để mở trực tiếp bài thực hành.</p>
+    </header>
+
+    <!-- 4.1 Thông tin cá nhân -->
+    <section class="box info-box">
+      <img src="images/avatar.jpg" alt="Ảnh đại diện Lê Trí Lộc" class="avatar" />
+
+      <div class="info-text">
+        <h2>Thông tin cá nhân</h2>
+        <ul>
+          <li><strong>Họ và tên:</strong> Lê Trí Lộc</li>
+          <li><strong>Mã số sinh viên:</strong> 87232020170</li>
+          <li><strong>Lớp học phần:</strong> 26C3INF50902701</li>
+          <li>
+            <strong>Link GitHub:</strong>
+            <a href="https://github.com/ericloc112" target="_blank" rel="noopener noreferrer">
+              github.com/ericloc112
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4.2 Giới thiệu về bài thực hành -->
+    <section class="box intro-lab">
+      <h2>4.2 Giới thiệu về bài thực hành</h2>
+      <p>
+        Qua chuỗi bài thực hành Lab 04, mình tập làm quen với cách CSS biến một trang HTML
+        chỉ có chữ và khung cơ bản thành giao diện có màu sắc, khoảng thở và bố cục rõ ràng hơn.
+        Thay vì nhồi nhét style lộn xộn, CSS giúp tách phần giao diện ra riêng để dễ chỉnh sửa,
+        giữ chữ dễ đọc, sắp xếp các khối gọn gàng và mang lại cảm giác mượt mà, dễ chịu hơn
+        cho người dùng khi lướt web.
+      </p>
+    </section>
+
+    <!-- 4.3 Danh sách và liên kết đến các Exercise -->
+    <section class="box">
+      <h2>Danh Sách Bài Tập Thực Hành (Exercise 4.1 – 4.13)</h2>
+      <p class="sub-text">Bấm vào từng bài để mở trang thực hành và xem phần chức năng CSS đã làm.</p>
+
+      <div class="exercise-grid">
+        <a class="ex-card" href="lap04/lab04-exercise01.html">
+          <span class="ex-code">Exercise 4.1</span>
+          <span class="ex-title">Adding Styles</span>
+          <span class="ex-desc">Dùng inline style đổi màu chữ và màu nền ngay trên thẻ.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise02.html">
+          <span class="ex-code">Exercise 4.2</span>
+          <span class="ex-title">Embedded Style Sheets</span>
+          <span class="ex-desc">Viết CSS trong thẻ style, xem cách cascade và độ ưu tiên chạy.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise03.html">
+          <span class="ex-code">Exercise 4.3</span>
+          <span class="ex-title">External Style Sheets</span>
+          <span class="ex-desc">Tách CSS ra file riêng và nối vào HTML bằng thẻ link.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise04.html">
+          <span class="ex-code">Exercise 4.4</span>
+          <span class="ex-title">Basic Selectors</span>
+          <span class="ex-desc">Thực hành chọn phần tử theo thẻ, class và id.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise05.html">
+          <span class="ex-code">Exercise 4.5</span>
+          <span class="ex-title">Attribute Selectors</span>
+          <span class="ex-desc">Dùng bộ chọn theo thuộc tính và so khớp giá trị thuộc tính.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise06.html">
+          <span class="ex-code">Exercise 4.6</span>
+          <span class="ex-title">Pseudo Selectors &amp; Lists</span>
+          <span class="ex-desc">Canh trạng thái liên kết và trình bày danh sách điều hướng.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise07.html">
+          <span class="ex-code">Exercise 4.7</span>
+          <span class="ex-title">Contextual Selectors</span>
+          <span class="ex-desc">Chọn phần tử con cháu, con trực tiếp và các thẻ anh em.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise08.html">
+          <span class="ex-code">Exercise 4.8</span>
+          <span class="ex-title">Cascade &amp; Specificity</span>
+          <span class="ex-desc">Kiểm tra thứ tự ưu tiên khi nhiều quy tắc CSS cùng tác động.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise09.html">
+          <span class="ex-code">Exercise 4.9</span>
+          <span class="ex-title">CSS Box Model</span>
+          <span class="ex-desc">Chỉnh border, margin, padding và reset CSS cơ bản.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise10.html">
+          <span class="ex-code">Exercise 4.10</span>
+          <span class="ex-title">Background Style &amp; Sprites</span>
+          <span class="ex-desc">Đặt màu nền, ảnh nền, background-position và ghép sprite.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise11.html">
+          <span class="ex-code">Exercise 4.11</span>
+          <span class="ex-title">CSS Font Sizes (px, rem, em)</span>
+          <span class="ex-desc">Đổi cỡ chữ bằng px, rem và các đơn vị tương đối khác.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise12.html">
+          <span class="ex-code">Exercise 4.12</span>
+          <span class="ex-title">CSS Fonts &amp; Web Fonts</span>
+          <span class="ex-desc">Chọn họ font và khai báo font ngoài theo tài liệu lab.</span>
+        </a>
+
+        <a class="ex-card" href="lap04/lab04-exercise13.html">
+          <span class="ex-code">Exercise 4.13</span>
+          <span class="ex-title">CSS Paragraphs Formatting</span>
+          <span class="ex-desc">Canh lề, thụt đầu dòng, giãn dòng, đổi hoa thường, giãn chữ và bóng chữ.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4.4 Những kiến thức và kỹ năng đã học được -->
+    <section class="box skills-lab">
+      <h2>4.4 Những kiến thức và kỹ năng đã học được</h2>
+      <p class="skills-intro">
+        Sau khi làm xong các bài thực hành của Lab 04, mình rút ra được khá nhiều kinh nghiệm
+        thực tế khi đưa CSS vào trang web:
+      </p>
+
+      <ul class="skills-list">
+        <li>
+          <strong>Cách gắn CSS và tổ chức code:</strong> Biết lúc nào nên viết style trực tiếp trên thẻ,
+          lúc nào nhúng trong trang và cách tách ra file CSS riêng để dễ quản lý, đỡ rối khi dự án lớn dần.
+        </li>
+        <li>
+          <strong>Chọn đúng phần tử cần chỉnh:</strong> Biết kết hợp bộ chọn theo thẻ, class, id, thuộc tính,
+          pseudo-class và ngữ cảnh lồng nhau để trỏ đúng chỗ mà không phải sửa lan man nhiều thẻ.
+        </li>
+        <li>
+          <strong>Hiểu thứ tự ưu tiên khi style đụng nhau:</strong> Nắm rõ cách cascade và độ ưu tiên
+          (specificity) hoạt động, nhờ vậy khi thấy style không ăn hoặc bị đè thì biết kiểm tra đúng chỗ thay vì đoán mò.
+        </li>
+        <li>
+          <strong>Canh khung và khoảng cách bằng Box Model:</strong> Làm quen với việc điều chỉnh padding,
+          border, margin và kích thước khối để các phần tử có khoảng thở, thẳng hàng và không bị vỡ khung.
+        </li>
+        <li>
+          <strong>Xử lý màu sắc, nền và sprite:</strong> Biết phối màu, dùng màu nền hoặc ảnh nền hợp lý
+          và gom nhiều icon nhỏ vào sprite để trang gọn hơn, tải nhanh hơn.
+        </li>
+        <li>
+          <strong>Chăm chút chữ và đoạn văn:</strong> Biết chọn font, chỉnh cỡ chữ, khoảng cách dòng và
+          cách canh lề đoạn văn sao cho đọc lâu không bị mỏi mắt.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4.5 Tự đánh giá sau khi hoàn thành -->
+    <section class="box self-eval">
+      <h2>4.5 Tự đánh giá sau khi hoàn thành</h2>
+      <p>
+        Sau Lab 04, mình nắm chắc hơn cách dùng selector, độ ưu tiên cascade, Box Model và
+        định dạng chữ, màu sắc hay sprite. Nhóm bài về selector và Box Model giúp mình nhiều
+        nhất vì dễ làm lệch khung hoặc đè style nếu chưa tính kỹ. Kiến thức này áp dụng thẳng
+        vào web thương mại điện tử rất hiệu quả: làm đẹp trang chủ và trang chi tiết sản phẩm,
+        căn chỉnh lưới sản phẩm, menu điều hướng, hiệu ứng hover cho nút mua hàng, khung thẻ
+        sản phẩm hay khu vực đánh giá, đồng thời giữ khoảng cách, viền, màu nền và font chữ
+        nhất quán để người mua dễ đọc, đỡ rối mắt. Sắp tới mình cần luyện thêm cách chia layout
+        linh hoạt cho nhiều kích thước màn hình và tổ chức file CSS gọn gàng hơn khi làm dự án lớn.
+      </p>
+    </section>
+  </div>
+</body>
+</html>
