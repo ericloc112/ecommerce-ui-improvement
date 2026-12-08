@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 10 – jQuery Index</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .back-link:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .lab-switcher {
+      display: flex;
+      gap: 8px;
+    }
+    header {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #0f172a;
+    }
+    header p {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+    }
+    .card-title {
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 15px;
+    }
+    .card-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a class="back-link" href="../index.html">&larr; Quay về Trang chủ JavaScript-Labs</a>
+      <div class="lab-switcher">
+        <a class="back-link" href="../ch08-lab-start-master/index.html">Lab 08</a>
+        <a class="back-link" href="../ch09-lab-start-master/index.html">Lab 09</a>
+        <a class="back-link" href="../ch10-lab-start-master/index.html">Lab 10</a>
+      </div>
+    </div>
+
+    <header>
+      <h1>Lab 10 – jQuery Index</h1>
+      <p>Danh sách nhanh các bài walkthrough từ Exercise 10.1 đến Exercise 10.10 trong thư mục ch10-lab-start-master.</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="../ch10-lab-start-master/Exercise01/lab10-walkthrough01.html">
+        <div>
+          <div class="card-title">Exercise 10.1 – Embedding jQuery</div>
+   
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise02/lab10-walkthrough02.html">
+        <div>
+          <div class="card-title">Exercise 10.2 – Basic Selectors</div>
+    
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise03/lab10-walkthrough03.html">
+        <div>
+          <div class="card-title">Exercise 10.3 – Advanced Selectors</div>
+
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise04/lab10-walkthrough04.html">
+        <div>
+          <div class="card-title">Exercise 10.4 – jQuery Listeners</div>
+  
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise05/lab10-walkthrough05.html">
+        <div>
+          <div class="card-title">Exercise 10.5 – Inserting DOM Elements</div>
+
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise06/lab10-walkthrough06.html">
+        <div>
+          <div class="card-title">Exercise 10.6 – Simple jQuery Animation</div>
+
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise07/lab10-walkthrough07.html">
+        <div>
+          <div class="card-title">Exercise 10.7 – More jQuery Animation</div>
+
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise08/lab10-walkthrough08.html">
+        <div>
+          <div class="card-title">Exercise 10.8 – Complex Animations</div>
+
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise09/lab10-walkthrough09.html">
+        <div>
+          <div class="card-title">Exercise 10.9 – GET Requests</div>
+
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="../ch10-lab-start-master/Exercise10/lab10-walkthrough10.html">
+        <div>
+          <div class="card-title">Exercise 10.10 – jqXHR Handling</div>
+
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+    </main>
+  </div>
+</body>
+</html>

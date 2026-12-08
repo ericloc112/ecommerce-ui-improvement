@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Labs Portfolio | Lê Trí Lộc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <span class="brand-badge">UEH</span>
+        <span>JavaScript Labs Portfolio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#danh-sach-lab">Bài Lab</a>
+        <a href="#kien-thuc">Kiến thức</a>
+        <a href="#tu-danh-gia">Tự đánh giá</a>
+        <button type="button" class="theme-btn" id="themeToggle">Giao diện tối</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- 3.1 Thông tin cá nhân -->
+    <section class="hero" aria-label="Thông tin sinh viên">
+      <div class="avatar-wrap" id="avatarBox">
+        <img src="images/avatar.jpg" alt="Ảnh đại diện Lê Trí Lộc" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='block';" />
+        <span id="avatarFallback" style="display: none;">LL</span>
+      </div>
+
+      <div class="hero-info">
+        <span class="hero-tag">Phát triển ứng dụng TMĐT &bull; Chương 4: JavaScript</span>
+        <h1>Lê Trí Lộc</h1>
+        <div class="meta-grid">
+          <div class="meta-item"><span>MSSV:</span> <strong>87232020170</strong></div>
+          <div class="meta-item"><span>Môn Học:</span> <strong>Phát Triển Ứng Dụng TMĐT</strong></div>
+          <div class="meta-item"><span>Trường:</span> <strong>Đại học Kinh tế TP.HCM (UEH)</strong></div>
+          <div class="meta-item"><span>GitHub:</span> <strong><a href="https://github.com/ericloc112" target="_blank" rel="noopener">github.com/ericloc112</a></strong></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/ericloc112" target="_blank" rel="noopener">Trang GitHub cá nhân</a>
+          <a class="btn btn-outline" href="#danh-sach-lab">Xem 03 bài thực hành</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.2 Giới thiệu về bài thực hành -->
+    <section id="gioi-thieu" class="section-card">
+      <div class="section-header">
+        <h2>Giới thiệu về chuỗi bài thực hành</h2>
+        <small>Mục 3.2 &bull; Mục tiêu &amp; vai trò JavaScript</small>
+      </div>
+      <p class="intro-text">
+        Chuỗi bài thực hành gồm <strong>Lab 08, Lab 09 và Lab 10</strong> được thực hiện nhằm rèn luyện tư duy lập trình phía trình duyệt (client-side) từ nền tảng ngôn ngữ JavaScript thuần đến thao tác cây DOM, xử lý sự kiện và ứng dụng thư viện jQuery. Trong phát triển ứng dụng web và thương mại điện tử hiện đại, JavaScript đóng vai trò then chốt giúp trang web chuyển từ nội dung tĩnh sang trải nghiệm tương tác thời gian thực: kiểm tra dữ liệu biểu mẫu trước khi gửi, cập nhật giao diện linh hoạt theo thao tác người dùng và kết nối dữ liệu bất đồng bộ mượt mà.
+      </p>
+    </section>
+
+    <!-- 3.3 Danh sách và liên kết đến các bài Lab -->
+    <section id="danh-sach-lab" class="section-card">
+      <div class="section-header">
+        <h2>Danh sách các bài thực hành Lab</h2>
+        <small>Mục 3.3 &bull; Truy cập trang danh mục bài tập từng Lab</small>
+      </div>
+      <div class="labs-grid">
+        <article class="lab-card">
+          <div>
+            <span class="lab-badge">Lab 08</span>
+            <h3>JavaScript 1: Language Foundations</h3>
+            <p>Nền tảng cú pháp JavaScript, biến, kiểu dữ liệu, hàm, cấu trúc điều khiển và làm việc với String, Date, Array, Object.</p>
+          </div>
+          <a class="lab-link" href="ch08-lab-start-master/index.html">Mở danh mục Lab 08 &rarr;</a>
+        </article>
+
+        <article class="lab-card">
+          <div>
+            <span class="lab-badge">Lab 09</span>
+            <h3>JavaScript 2: DOM and Events</h3>
+            <p>Truy xuất và biến đổi cây DOM, thêm/xóa phần tử động, lắng nghe sự kiện người dùng, debug event và kiểm tra hợp lệ Form.</p>
+          </div>
+          <a class="lab-link" href="ch09-lab-start-master/index.html">Mở danh mục Lab 09 &rarr;</a>
+        </article>
+
+        <article class="lab-card">
+          <div>
+            <span class="lab-badge">Lab 10</span>
+            <h3>JavaScript 3: jQuery</h3>
+            <p>Sử dụng bộ chọn jQuery Selectors, xử lý sự kiện ngắn gọn, tạo hiệu ứng chuyển động và gửi GET Request qua jqXHR.</p>
+          </div>
+          <a class="lab-link" href="ch10-lab-start-master/index.html">Mở danh mục Lab 10 &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3.4 Những kiến thức và kỹ năng đã học được -->
+    <section id="kien-thuc" class="section-card">
+      <div class="section-header">
+        <h2>Kiến thức và kỹ năng đã tích lũy</h2>
+        <small>Mục 3.4 &bull; Tổng hợp nội dung qua 03 bài Lab</small>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Lọc kiến thức theo Lab">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả (03 Lab)</button>
+        <button type="button" class="filter-btn" data-filter="lab08">Lab 08</button>
+        <button type="button" class="filter-btn" data-filter="lab09">Lab 09</button>
+        <button type="button" class="filter-btn" data-filter="lab10">Lab 10</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box" data-lab="lab08">
+          <h3>Lab 08 &ndash; Nền tảng ngôn ngữ JavaScript</h3>
+          <ul>
+            <li>Nắm vững cách nhúng mã JavaScript vào tài liệu HTML và sử dụng Browser Console để theo dõi luồng chạy cũng như kiểm tra lỗi.</li>
+            <li>Thành thạo khai báo biến, phân biệt kiểu dữ liệu, viết hàm tái sử dụng và áp dụng vòng lặp, rẽ nhánh giải quyết bài toán logic.</li>
+            <li>Thao tác linh hoạt với chuỗi (String), ngày giờ (Date), mảng (Array) và đối tượng (Object) để tổ chức và hiển thị dữ liệu động trên trang.</li>
+          </ul>
+        </div>
+
+        <div class="skill-box" data-lab="lab09">
+          <h3>Lab 09 &ndash; Thao tác DOM và Xử lý Sự kiện</h3>
+          <ul>
+            <li>Hiểu cấu trúc cây DOM, biết cách chọn phần tử bằng ID, class, CSS selector và điều hướng giữa các nút cha &ndash; con &ndash; anh em.</li>
+            <li>Thay đổi trực tiếp nội dung văn bản, thuộc tính HTML, class CSS cũng như tạo mới hoặc gỡ bỏ phần tử ngay trên giao diện.</li>
+            <li>Gắn trình lắng nghe sự kiện (click, mouseover, mouseout, load, submit), gỡ lỗi listener bằng DevTools và kiểm tra dữ liệu đầu vào trên biểu mẫu.</li>
+          </ul>
+        </div>
+
+        <div class="skill-box" data-lab="lab10">
+          <h3>Lab 10 &ndash; Ứng dụng thư viện jQuery</h3>
+          <ul>
+            <li>Tích hợp thư viện jQuery vào dự án web và dùng hệ thống Selectors gọn nhẹ để truy xuất nhanh nhiều phần tử cùng lúc.</li>
+            <li>Rút gọn mã xử lý sự kiện và thao tác DOM so với JavaScript thuần, giúp mã nguồn dễ đọc và dễ bảo trì hơn.</li>
+            <li>Xây dựng hiệu ứng ẩn/hiện, hoạt ảnh mượt mà và thực hiện yêu cầu HTTP GET qua jqXHR để nhận, xử lý dữ liệu trả về.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 Tự đánh giá sau khi hoàn thành -->
+    <section id="tu-danh-gia" class="section-card">
+      <div class="section-header">
+        <h2>Tự đánh giá sau khi hoàn thành</h2>
+        <small>Mục 3.5 &bull; Tổng kết quá trình thực hành &amp; định hướng ứng dụng TMĐT</small>
+      </div>
+      <div class="eval-box" id="evalContent">
+        Qua ba bài thực hành JavaScript, kỹ thuật giá trị nhất mình nắm được là cách kết hợp thao tác cây DOM với xử lý sự kiện và kiểm tra dữ liệu biểu mẫu. Trong đó, Lab 09 gây nhiều thử thách nhất vì phải kiểm soát thời điểm tải trang, phân biệt các loại node và gỡ lỗi sự kiện trên DevTools, nhưng cũng mang lại cảm giác rõ rệt nhất khi giao diện phản hồi trực tiếp theo thao tác. Những kiến thức này có thể áp dụng ngay vào website thương mại điện tử như kiểm tra thông tin đăng ký tài khoản, cập nhật số lượng và tổng tiền giỏ hàng tức thì, lọc danh sách sản phẩm hay tạo hiệu ứng xem nhanh. Thời gian tới, mình cần rèn luyện thêm cách tổ chức mã JavaScript tách biệt rõ ràng và xử lý bất đồng bộ chuẩn xác hơn.
+      </div>
+      <div class="word-count" id="wordCountDisplay"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Lê Trí Lộc &bull; Bài thực hành Chương 4: JavaScript &ndash; Phát triển ứng dụng TMĐT (UEH)</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
