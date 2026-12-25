@@ -1,0 +1,75 @@
+@model _87232020170_LeTriLoc.Models.ShippingDetail
+@{
+    ViewBag.Title = "Thanh toán";
+    var cart = Context.Session.Get<_87232020170_LeTriLoc.Models.HoaDon>("HoaDon");
+}
+<section class="checkout-page">
+    <div class="checkout-heading">
+        <span class="eyebrow">Hoàn tất đơn hàng</span>
+        <h1>Thông tin giao hàng</h1>
+    </div>
+    <div class="checkout-layout">
+        <form asp-action="Checkout" method="post" class="checkout-form">
+            <div asp-validation-summary="All" class="validation-summary text-danger"></div>
+            <h2>Thông tin người nhận</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" placeholder="Họ và tên" autocomplete="name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Mobile" class="form-label"></label>
+                    <input asp-for="Mobile" class="form-control" placeholder="Số điện thoại" autocomplete="tel" />
+                    <span asp-validation-for="Mobile" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="email@vidu.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Address" class="form-label"></label>
+                    <textarea asp-for="Address" class="form-control" rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" autocomplete="street-address"></textarea>
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="checkout-actions">
+                <a asp-controller="Movies" asp-action="ViewCart" class="checkout-back">← Quay lại giỏ hàng</a>
+                <button type="submit" class="checkout-submit">Xác nhận đặt hàng</button>
+            </div>
+        </form>
+
+        <aside class="checkout-summary">
+            <h2>Đơn hàng</h2>
+            @if (cart != null && cart.ChiTietHoaDons.Any())
+            {
+                foreach (var detail in cart.ChiTietHoaDons)
+                {
+                    <div class="checkout-line">
+                        <div class="checkout-product-thumb">
+                            <img src="@detail.MovieObj.PicturePath" alt="@detail.MovieObj.Title" />
+                            <span>@detail.SoLuong</span>
+                        </div>
+                        <div>
+                            <strong>@detail.MovieObj.Title</strong>
+                            <small>@detail.MovieObj.Price.ToString("N0") đ</small>
+                        </div>
+                        <b>@((detail.SoLuong * detail.MovieObj.Price).ToString("N0")) đ</b>
+                    </div>
+                }
+                <div class="checkout-total">
+                    <span>Tổng thanh toán</span>
+                    <strong>@cart.TongTien.ToString("N0") đ</strong>
+                </div>
+            }
+            else
+            {
+                <p class="checkout-empty">Giỏ hàng của bạn đang trống.</p>
+            }
+        </aside>
+    </div>
+</section>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,63 @@
+@model _87232020170_LeTriLoc.Models.Genre
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="genre-detail-page">
+    <div class="genre-detail-heading">
+        <div>
+            <span class="eyebrow">Danh mục</span>
+            <h1>@Model.Name</h1>
+        </div>
+        <div class="genre-detail-actions">
+            <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-outline-secondary">Chỉnh sửa</a>
+            <a asp-action="Index" class="btn btn-primary">Quay lại</a>
+        </div>
+    </div>
+
+    <div class="genre-detail-count">
+        <strong>@(Model.Movies?.Count ?? 0)</strong>
+    <span>phim thuộc thể loại này</span>
+    </div>
+
+    @if (Model.Movies != null && Model.Movies.Any())
+    {
+        <div class="movie-grid">
+            @foreach (var movie in Model.Movies)
+            {
+                <article class="movie-card">
+                    <a class="movie-poster" asp-controller="Movies" asp-action="Details" asp-route-id="@movie.ID">
+                        <img src="@(string.IsNullOrWhiteSpace(movie.PicturePath) ? "/images/noimage.jpg" : movie.PicturePath)"
+                             alt="Poster phim @movie.Title" loading="lazy" decoding="async" />
+                        <span class="movie-poster-shade"></span>
+                        <span class="movie-poster-year">@movie.ReleaseDate.Year</span>
+                        <span class="movie-poster-rating"><span aria-hidden="true">★</span> @movie.Rated.ToString("0.0")</span>
+                    </a>
+                    <div class="movie-card-info">
+                        <div class="movie-card-meta">
+                            <span>@(movie.GenreObj?.Name ?? Model.Name)</span>
+                            <span>@movie.ReleaseDate.Year</span>
+                        </div>
+                        <h3><a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.ID">@movie.Title</a></h3>
+                        <p>@(string.IsNullOrWhiteSpace(movie.Summary) ? "Khám phá nội dung và thông tin chi tiết của bộ phim." : movie.Summary)</p>
+                        <div class="movie-card-footer">
+                            <span class="movie-price">@movie.Price.ToString("N0") <small>đ</small></span>
+                            <a class="movie-buy-button" asp-controller="Movies" asp-action="AddToCart" asp-route-id="@movie.ID">
+                                Thêm vào giỏ <span aria-hidden="true">＋</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="category-empty">
+            <span>◇</span>
+            <h2>Thể loại chưa có phim</h2>
+            <p>Những bộ phim thuộc thể loại này sẽ xuất hiện tại đây.</p>
+        </div>
+    }
+</section>

@@ -1,0 +1,65 @@
+@model _87232020170_LeTriLoc.Models.Movie
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<nav class="movie-breadcrumb" aria-label="Điều hướng">
+    <a asp-action="Index">Phim</a>
+    <span aria-hidden="true">/</span>
+    <span>@(Model.GenreObj?.Name ?? Model.Genre ?? "Chi tiết phim")</span>
+</nav>
+
+<section class="movie-detail">
+    <div class="movie-detail-poster">
+        <img src="@(string.IsNullOrWhiteSpace(Model.PicturePath) ? "/images/noimage.jpg" : Model.PicturePath)"
+             alt="Poster phim @Model.Title" />
+        <span class="movie-detail-poster-label">CINEVERSE</span>
+    </div>
+
+    <div class="movie-detail-content">
+        <span class="section-kicker">@(Model.GenreObj?.Name ?? Model.Genre ?? "Điện ảnh") · @Model.ReleaseDate.Year</span>
+        <h1>@Model.Title</h1>
+        <div class="movie-detail-rating">
+            <span aria-hidden="true">★</span>
+            <strong>@Model.Rated.ToString("0.0")</strong>
+            <span>/ 5.0</span>
+            <span class="rating-divider" aria-hidden="true">·</span>
+            <span>Được khán giả yêu thích</span>
+        </div>
+        <p class="movie-detail-summary">
+            @(string.IsNullOrWhiteSpace(Model.Summary) ? "Chưa có phần giới thiệu cho bộ phim này." : Model.Summary)
+        </p>
+
+        <dl class="movie-facts">
+            <div>
+                <dt>Năm phát hành</dt>
+                <dd>@Model.ReleaseDate.Year</dd>
+            </div>
+            <div>
+                <dt>Thể loại</dt>
+                <dd>@(Model.GenreObj?.Name ?? Model.Genre ?? "Đang cập nhật")</dd>
+            </div>
+            <div>
+                <dt>Đánh giá</dt>
+                <dd>★ @Model.Rated.ToString("0.0") / 5</dd>
+            </div>
+        </dl>
+
+        <div class="movie-detail-purchase">
+            <div>
+                <span>Giá bán</span>
+                <strong>@Model.Price.ToString("N0") <small>đ</small></strong>
+            </div>
+            <a class="movie-detail-buy" asp-action="AddToCart" asp-route-id="@Model.ID">
+                Thêm vào giỏ hàng <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <a class="movie-detail-back" asp-action="Index">← Quay lại danh sách phim</a>
+        <div class="movie-detail-management">
+            <a asp-action="Edit" asp-route-id="@Model.ID">Chỉnh sửa thông tin</a>
+            <a asp-action="Delete" asp-route-id="@Model.ID">Xóa phim</a>
+        </div>
+    </div>
+</section>

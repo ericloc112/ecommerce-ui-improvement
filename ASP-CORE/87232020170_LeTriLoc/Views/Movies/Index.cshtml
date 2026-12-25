@@ -1,0 +1,108 @@
+@model IEnumerable<_87232020170_LeTriLoc.Models.Movie>
+@{
+    ViewData["Title"] = "Khám phá phim";
+    var genres = ViewBag.Genres as IEnumerable<_87232020170_LeTriLoc.Models.Genre>;
+    var selectedGenre = ViewBag.SelectedGenre as int?;
+}
+
+<section class="cinema-hero">
+    <div class="cinema-hero-content">
+        <span class="cinema-kicker"><span aria-hidden="true">✦</span> Câu chuyện bắt đầu từ đây</span>
+        <h1>Mỗi bộ phim,<br /><span>một thế giới mới.</span></h1>
+        <p>Khám phá những câu chuyện đáng nhớ, chọn bộ phim yêu thích và lưu lại cho bộ sưu tập của bạn.</p>
+        <a class="cinema-hero-cta" href="#movie-catalog">Khám phá phim <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="cinema-hero-art" aria-hidden="true">
+        <span class="hero-light"></span>
+        <span class="hero-reel reel-one"></span>
+        <span class="hero-reel reel-two"></span>
+        <span class="hero-play">▶</span>
+        <span class="hero-caption">YOUR NEXT<br />FAVORITE STORY</span>
+    </div>
+</section>
+
+<section class="movie-catalog" id="movie-catalog">
+    <div class="movie-catalog-heading">
+        <div>
+            <span class="section-kicker">Tuyển chọn dành cho bạn</span>
+            <h2>Khám phá phim</h2>
+        </div>
+        <span class="movie-result-count">@Model.Count() phim</span>
+    </div>
+
+    <nav class="movie-genres" aria-label="Lọc theo thể loại">
+        <a class="movie-genre-chip @(selectedGenre == null ? "active" : "")"
+           asp-action="Index">Tất cả phim</a>
+        @if (genres != null)
+        {
+            foreach (var genre in genres)
+            {
+                <a class="movie-genre-chip @(selectedGenre == genre.ID ? "active" : "")"
+                   asp-action="Index" asp-route-genreId="@genre.ID">@genre.Name</a>
+            }
+        }
+    </nav>
+
+    <form method="get" class="movie-toolbar">
+        @if (selectedGenre.HasValue)
+        {
+            <input type="hidden" name="genreId" value="@selectedGenre" />
+        }
+        <label class="movie-search">
+            <span aria-hidden="true">⌕</span>
+            <input name="search" value="@ViewBag.Search" type="search" placeholder="Tìm tên phim hoặc nội dung..." aria-label="Tìm phim" />
+        </label>
+        <select name="sort" class="movie-sort" aria-label="Sắp xếp phim" onchange="this.form.submit()">
+            <option value="" selected="@(ViewBag.Sort == null)">Mới cập nhật</option>
+            <option value="name" selected="@(ViewBag.Sort == "name")">Tên A–Z</option>
+            <option value="price-asc" selected="@(ViewBag.Sort == "price-asc")">Giá thấp đến cao</option>
+            <option value="price-desc" selected="@(ViewBag.Sort == "price-desc")">Giá cao đến thấp</option>
+            <option value="rating" selected="@(ViewBag.Sort == "rating")">Đánh giá cao</option>
+        </select>
+        <button type="submit" class="movie-search-button">Tìm phim</button>
+    </form>
+
+    @if (Model.Any())
+    {
+        <div class="movie-grid">
+            @foreach (var item in Model)
+            {
+                <article class="movie-card">
+                    <a class="movie-poster" asp-action="Details" asp-route-id="@item.ID" aria-label="Xem thông tin phim @item.Title">
+                        <img src="@(string.IsNullOrWhiteSpace(item.PicturePath) ? "/images/noimage.jpg" : item.PicturePath)"
+                             alt="Poster phim @item.Title"
+                             loading="lazy"
+                             decoding="async" />
+                        <span class="movie-poster-shade"></span>
+                        <span class="movie-poster-year">@item.ReleaseDate.Year</span>
+                        <span class="movie-poster-rating"><span aria-hidden="true">★</span> @item.Rated.ToString("0.0")</span>
+                        <span class="movie-poster-play" aria-hidden="true">▶</span>
+                    </a>
+                    <div class="movie-card-info">
+                        <div class="movie-card-meta">
+                            <span>@(item.GenreObj?.Name ?? item.Genre ?? "Phim")</span>
+                            <span>@item.ReleaseDate.Year</span>
+                        </div>
+                        <h3><a asp-action="Details" asp-route-id="@item.ID">@item.Title</a></h3>
+                        <p>@(string.IsNullOrWhiteSpace(item.Summary) ? "Khám phá nội dung và thông tin chi tiết của bộ phim." : item.Summary)</p>
+                        <div class="movie-card-footer">
+                            <span class="movie-price">@item.Price.ToString("N0") <small>đ</small></span>
+                            <a class="movie-buy-button" asp-action="AddToCart" asp-route-id="@item.ID" aria-label="Thêm @item.Title vào giỏ hàng">
+                                Thêm vào giỏ <span aria-hidden="true">＋</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="movie-empty">
+            <span class="movie-empty-icon" aria-hidden="true">⌕</span>
+            <h2>Chưa tìm thấy bộ phim phù hợp</h2>
+            <p>Hãy thử từ khóa khác hoặc chọn một thể loại khác nhé.</p>
+            <a class="movie-empty-link" asp-action="Index">Xem tất cả phim</a>
+        </div>
+    }
+</section>

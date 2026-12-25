@@ -1,0 +1,31 @@
+@model _87232020170_LeTriLoc.Models.Genre
+
+@{
+    ViewData["Title"] = "Chỉnh sửa danh mục";
+}
+
+<section class="form-page form-page-narrow">
+    <div class="form-page-heading">
+        <div><span class="eyebrow">Danh mục</span><h1>Chỉnh sửa danh mục</h1></div>
+        <a asp-action="Index" class="form-back">← Quay lại</a>
+    </div>
+    <form asp-action="Edit" class="admin-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="ID" />
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="admin-form-actions">
+            <a asp-action="Index" class="form-back">Hủy</a>
+            <button type="submit" class="admin-submit">Lưu thay đổi</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

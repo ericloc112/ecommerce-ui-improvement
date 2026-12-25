@@ -1,0 +1,17 @@
+@model _87232020170_LeTriLoc.Models.Movie
+
+@{
+    ViewData["Title"] = "Xóa phim";
+}
+
+<section class="confirm-page">
+    <div class="confirm-icon">×</div>
+    <span class="eyebrow">Xác nhận</span>
+    <h1>Xóa phim?</h1>
+    <p>Bạn có chắc muốn xóa <strong>@Model.Title</strong>? Phim sẽ không còn xuất hiện trong thư viện.</p>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <a asp-action="Index" class="form-back">Hủy</a>
+        <button type="submit" class="confirm-delete">Xóa phim</button>
+    </form>
+</section>

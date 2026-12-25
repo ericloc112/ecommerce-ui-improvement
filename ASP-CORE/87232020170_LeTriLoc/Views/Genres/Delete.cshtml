@@ -1,0 +1,17 @@
+@model _87232020170_LeTriLoc.Models.Genre
+
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<section class="confirm-page">
+    <div class="confirm-icon">×</div>
+    <span class="eyebrow">Xác nhận</span>
+    <h1>Xóa danh mục?</h1>
+    <p>Bạn có chắc muốn xóa danh mục <strong>@Model.Name</strong>? Hành động này không thể hoàn tác.</p>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <a asp-action="Index" class="form-back">Hủy</a>
+        <button type="submit" class="confirm-delete">Xóa danh mục</button>
+    </form>
+</section>

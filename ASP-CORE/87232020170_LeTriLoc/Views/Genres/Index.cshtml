@@ -1,0 +1,81 @@
+@model IEnumerable<_87232020170_LeTriLoc.Models.Genre>
+
+@{
+    ViewData["Title"] = "Danh mục";
+}
+
+<section class="category-page">
+    <div class="category-hero">
+        <div>
+            <span class="eyebrow">Khám phá thế giới điện ảnh</span>
+            <h1>Thể loại phim</h1>
+            <p>Chọn một thể loại và tìm câu chuyện tiếp theo dành cho bạn.</p>
+        </div>
+        <a class="category-create-btn" asp-action="Create">
+            <span>＋</span>
+            Thêm danh mục
+        </a>
+    </div>
+
+    <div class="category-toolbar">
+        <div>
+            <strong>Tất cả thể loại</strong>
+            <span>@Model.Count() thể loại</span>
+        </div>
+        <div class="category-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="categorySearch" type="search" placeholder="Tìm danh mục..." aria-label="Tìm danh mục" />
+        </div>
+    </div>
+
+    <div class="category-grid" id="categoryGrid">
+        @foreach (var item in Model)
+        {
+            var count = item.Movies?.Count ?? 0;
+            var icon = "▶";
+            var accent = "blue";
+
+            <article class="category-card @accent" data-category-name="@item.Name.ToLowerInvariant()">
+                <div class="category-card-top">
+                    <div class="category-icon" aria-hidden="true">@icon</div>
+                    <div class="category-actions">
+                        <a asp-action="Edit" asp-route-id="@item.ID" title="Chỉnh sửa" aria-label="Chỉnh sửa @item.Name">✎</a>
+                        <a asp-action="Delete" asp-route-id="@item.ID" title="Xóa" aria-label="Xóa @item.Name">×</a>
+                    </div>
+                </div>
+                <div class="category-card-content">
+                    <h2>@item.Name</h2>
+                    <p>@count phim</p>
+                </div>
+                <a class="category-shop-link" asp-controller="Movies" asp-action="Index" asp-route-genreId="@item.ID">
+                    <span>Xem phim</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </article>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="category-empty">
+            <span>◇</span>
+            <h2>Chưa có danh mục</h2>
+            <p>Thêm thể loại đầu tiên để sắp xếp phim trong bộ sưu tập.</p>
+            <a class="category-create-btn" asp-action="Create">Thêm thể loại</a>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById('categorySearch');
+        const cards = Array.from(document.querySelectorAll('[data-category-name]'));
+
+        searchInput?.addEventListener('input', function () {
+            const query = this.value.trim().toLowerCase();
+            cards.forEach(card => {
+                card.hidden = !card.dataset.categoryName.includes(query);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,8 @@
+@model _87232020170_LeTriLoc.Models.HoaDon
+<div class="cart-summary">
+    <a class="cart-link" asp-controller="Movies" asp-action="ViewCart" aria-label="Giỏ hàng">
+        <span class="cart-icon" aria-hidden="true">◎</span>
+        <span class="cart-label">Giỏ hàng</span>
+        <span class="cart-count">@Model.ChiTietHoaDons.Sum(x => x.SoLuong)</span>
+    </a>
+</div>

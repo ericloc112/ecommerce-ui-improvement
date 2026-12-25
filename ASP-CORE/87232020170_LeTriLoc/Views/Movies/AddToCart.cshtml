@@ -1,0 +1,61 @@
+@model _87232020170_LeTriLoc.Models.HoaDon
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+<section class="cart-page">
+    <div class="cart-heading">
+        <div>
+            <span class="eyebrow">Giỏ hàng của bạn</span>
+            <h1>Phim đã chọn</h1>
+        </div>
+            <span>@Model.ChiTietHoaDons.Sum(x => x.SoLuong) phim</span>
+    </div>
+
+    @if (Model.ChiTietHoaDons.Any())
+    {
+        <div class="cart-layout">
+            <div class="cart-items">
+                @foreach (var detail in Model.ChiTietHoaDons)
+                {
+                    <article class="cart-item">
+                        <a class="cart-item-image" asp-action="Details" asp-route-id="@detail.MaMovie">
+                            <img src="@detail.MovieObj.PicturePath" alt="@detail.MovieObj.Title" />
+                        </a>
+                        <div class="cart-item-info">
+                            <span class="cart-item-category">@(detail.MovieObj.GenreObj?.Name ?? detail.MovieObj.Genre ?? "Phim")</span>
+                            <h2><a asp-action="Details" asp-route-id="@detail.MaMovie">@detail.MovieObj.Title</a></h2>
+                            <strong>@detail.MovieObj.Price.ToString("N0") đ</strong>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <span>Số lượng</span>
+                            <b>@detail.SoLuong</b>
+                        </div>
+                        <div class="cart-item-subtotal">
+                            <span>Thành tiền</span>
+                            <strong>@((detail.SoLuong * detail.MovieObj.Price).ToString("N0")) đ</strong>
+                        </div>
+                        <a class="cart-remove" asp-action="RemoveFromCart" asp-route-maMovies="@detail.MaMovie" title="Xóa phim">×</a>
+                    </article>
+                }
+            </div>
+
+            <aside class="cart-summary-card">
+                <h2>Tóm tắt đơn hàng</h2>
+                <div><span>Tạm tính</span><strong>@Model.TongTien.ToString("N0") đ</strong></div>
+                <div><span>Phí vận chuyển</span><strong>Miễn phí</strong></div>
+                <div class="cart-total"><span>Tổng cộng</span><strong>@Model.TongTien.ToString("N0") đ</strong></div>
+                <a class="cart-checkout-btn" asp-action="Checkout">Tiến hành thanh toán</a>
+                <a class="cart-continue" asp-action="Index">← Tiếp tục mua sắm</a>
+            </aside>
+        </div>
+    }
+    else
+    {
+        <div class="category-empty">
+            <span>◯</span>
+            <h2>Giỏ hàng đang trống</h2>
+            <p>Khám phá thêm những câu chuyện bạn sẽ yêu thích.</p>
+            <a class="category-create-btn" asp-action="Index">Khám phá phim</a>
+        </div>
+    }
+</section>
